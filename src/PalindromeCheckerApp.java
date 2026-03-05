@@ -1,39 +1,24 @@
-import java.util.ArrayDeque;
-import java.util.Deque;
+package src;
 import java.util.Scanner;
-
-public class PalindromeCheckerApp {
+class PalindromeCheckerApp {
     public static void main(String[] args) {
-        Scanner scanner = new Scanner(System.in);
+        Scanner sc = new Scanner(System.in);
         System.out.print("Enter a string: ");
-        String input = scanner.nextLine();
-
-        if (isPalindrome(input)) {
-            System.out.println("\"" + input + "\" is a palindrome.");
+        String input = sc.nextLine();
+        input = input.replaceAll("\\s+", "").toLowerCase();
+        if (isPalindrome(input, 0, input.length() - 1)) {
+            System.out.println("The given string is a Palindrome.");
         } else {
-            System.out.println("\"" + input + "\" is not a palindrome.");
+            System.out.println("The given string is not a Palindrome.");
         }
-        scanner.close();
     }
-
-    public static boolean isPalindrome(String str) {
-        if (str == null) {
+    static boolean isPalindrome(String str, int start, int end) {
+        if (start >= end) {
+            return true;
+        }
+        if (str.charAt(start) != str.charAt(end)) {
             return false;
         }
-
-        String cleaned = str.toLowerCase();
-        Deque<Character> deque = new ArrayDeque<>();
-
-        for (int i = 0; i < cleaned.length(); i++) {
-            deque.addLast(cleaned.charAt(i));
-        }
-
-        while (deque.size() > 1) {
-            if (!deque.removeFirst().equals(deque.removeLast())) {
-                return false;
-            }
-        }
-
-        return true;
+        return isPalindrome(str, start + 1, end - 1);
     }
 }
